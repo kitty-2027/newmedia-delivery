@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>个人作品交付页</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark">作</span>
+        <span id="navTitle">个人作品交付页</span>
+      </a>
+      <nav class="nav" id="topNav"></nav>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="hero" id="profile">
+      <div class="hero-text">
+        <div class="eyebrow">PORTFOLIO DELIVERY</div>
+        <h1 id="heroTitle">个人作品交付页</h1>
+        <p class="subtitle" id="heroSubtitle"></p>
+        <p class="note" id="heroNote"></p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="./downloads/all.zip" download>一键下载全部作品</a>
+          <a class="btn btn-ghost" href="#task1">浏览题目分区</a>
+        </div>
+      </div>
+      <aside class="profile-card">
+        <div class="profile-card-title">个人信息</div>
+        <dl id="profileList"></dl>
+      </aside>
+    </section>
+
+    <section class="ticket-section" id="ticket">
+      <div class="group-head">
+        <div class="group-title"><span class="group-dot"></span>抽题凭条截图</div>
+        <span class="group-count" id="ticketCount"></span>
+      </div>
+      <div id="ticketContent"></div>
+    </section>
+
+    <div id="sections"></div>
+
+    <section class="submit-tip">
+      <strong>提交说明</strong>
+      <p>本页连同所有已挂网作品文件均可公开访问，每个成品支持在线预览与一键下载；核对各题必交物料均显示「已挂网」后，将本页链接提交至超星《新媒体技术应用》期末考试入口。</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>本页面所有作品支持在线预览与一键下载</span>
+    </div>
+  </footer>
+
+  <!-- 图片放大预览 -->
+  <div class="modal lightbox" id="lightbox" hidden>
+    <div class="modal-bar">
+      <span id="lbCaption"></span>
+      <div class="modal-actions">
+        <button class="icon-btn" id="lbPrev" title="上一张">‹</button>
+        <button class="icon-btn" id="lbNext" title="下一张">›</button>
+        <a class="icon-btn" id="lbDownload" download title="下载">↓</a>
+        <button class="icon-btn" id="lbClose" title="关闭">×</button>
+      </div>
+    </div>
+    <div class="lb-stage"><img id="lbImg" alt="过程截图预览" /></div>
+  </div>
+
+  <!-- 网页 / PDF 预览 -->
+  <div class="modal preview-modal" id="previewModal" hidden>
+    <div class="modal-bar">
+      <span id="pmTitle">在线预览</span>
+      <div class="modal-actions">
+        <a class="btn btn-sm" id="pmOpen" target="_blank" rel="noopener">新窗口打开</a>
+        <a class="btn btn-sm btn-primary" id="pmDownload" download>下载成品</a>
+        <button class="icon-btn" id="pmClose" title="关闭">×</button>
+      </div>
+    </div>
+    <iframe id="pmFrame" title="作品预览"></iframe>
+    <video id="pmVideo" controls playsinline hidden></video>
+  </div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
